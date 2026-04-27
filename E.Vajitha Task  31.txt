@@ -1,0 +1,38 @@
+1.Write a function that accepts a callback.
+
+Ans:  function calculate(a, b, callback) {
+  let result = callback(a, b);
+  console.log("Result is: " + result);
+}
+function add(x, y) {
+  return x + y;
+}
+calculate(10, 5, add);
+
+Output: Result is: 15
+
+2.Create a promise that resolves or rejects.
+
+Ans: function getNumber(num) {
+  return new Promise((resolve, reject) => {
+    num > 0 ? resolve(num) : reject("Invalid number");
+  });
+}
+
+getNumber(10)
+  .then((num) => console.log("Number is: " + num))
+  .catch((err) => console.log(err));
+
+Output: Number is: 10
+
+3.Handle promise using then and catch.
+
+Ans: let promise = new Promise((resolve, reject) => {
+  resolve(20);
+});
+
+promise
+  .then(res => console.log(res))
+  .catch(err => console.log(err));
+
+Output:20
